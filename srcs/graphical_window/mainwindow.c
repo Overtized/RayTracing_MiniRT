@@ -43,7 +43,7 @@ bool	mainwindow(t_scene *scene)
 		return (free(vars.mlx), false);
 	vars.scene = scene;
 	vars.error = false;
-	mlx_loop_hook(vars.mlx, render_loop, &vars); // main loop trigger event function
+	mlx_loop_hook(vars.mlx, (int (*)(void))(void *)render_loop, &vars); // main loop trigger event function
 	init_key_hook(&vars); // init of the hooks on keyboard press function
 	mlx_loop(vars.mlx); // loop func
 	if (vars.img.img)

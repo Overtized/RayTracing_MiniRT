@@ -93,71 +93,69 @@ LDLIBS			+=	$(LIBFT_LDLIBS)
 # 					BUILD RULES						 #
 # -------------------------------------------------- #
 
-all: $(MLX_NAME) $(LIBFT_LIB) $(NAME)
+all: $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c Makefile
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@$(MKDIR) $(dir $@)
-	@echo "$(BLUE)Compiling$(RESET) $<..."
+	@echo -e "$(BLUE)Compiling$(RESET) $<..."
 	@$(CC) $(CFLAGS) $(INCS) -MMD -MP -c $< -o $@
 
-$(MLX_LIB):
-	@echo "$(YELLOW)Building $(MLX_NAME)...$(RESET)"
+$(MLX_LIB): | $(MLX_DIR)
+	@echo -e "$(YELLOW)Building $(MLX_NAME)...$(RESET)"
 	@$(MAKE) -C $(MLX_DIR) --silent
 
 $(LIBFT_LIB):
-	@echo "$(YELLOW)Building $(LIBFT_NAME)...$(RESET)"
+	@echo -e "$(YELLOW)Building $(LIBFT_NAME)...$(RESET)"
 	@$(MAKE) -C $(LIBFT_DIR) --silent
-	@echo -n "$(P_CLEAR_SCREEN)\n"
-	@echo "$(GREEN)[DONE]$(RESET) $(LIBFT_NAME) successfully compiled."
+	@echo -e -n "$(P_CLEAR_SCREEN)\n"
+	@echo -e "$(GREEN)[DONE]$(RESET) $(LIBFT_NAME) successfully compiled."
 
-$(NAME): $(OBJS) $(LIBFT_LIB) $(MLX_LIB)
-	@echo "$(BLUE)Linking$(RESET) $(NAME)..."
+$(NAME): $(MLX_LIB) $(LIBFT_LIB) $(OBJS) 
+	@echo -e "$(BLUE)Linking$(RESET) $(NAME)..."
 	@$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LDLIBS)  -o $(NAME)
-	@echo -n "$(P_CLEAR_SCREEN)\n"
-	@echo "$(GREEN)[DONE]$(RESET) $(NAME) successfully compiled."
+	@echo -e "$(GREEN)[DONE]$(RESET) $(NAME) successfully compiled."
 
 -include ${DEPS}
 
 clean:
-	@echo "$(YELLOW)Cleaning objects...$(RESET)"
+	@echo -e "$(YELLOW)Cleaning objects...$(RESET)"
 	@if [ -d "$(MLX_DIR)" ]; then \
 		$(MAKE) -C $(MLX_DIR) clean --silent; \
 	fi
 	@$(MAKE) -C $(LIBFT_DIR) clean --silent
 	@$(RM) $(OBJS) $(DEPS)
 	@$(RM) $(OBJ_DIR)
-	@echo "$(GREEN)[DONE]$(RESET) Object files cleaned."
+	@echo -e "$(GREEN)[DONE]$(RESET) Object files cleaned."
 
 fclean: clean
-	@echo "$(YELLOW)Removing $(NAME)...$(RESET)"
+	@echo -e "$(YELLOW)Removing $(NAME)...$(RESET)"
 	@$(MAKE) -C $(LIBFT_DIR) fclean --silent
 	@$(RM) $(NAME)
 	@if [ -d "$(MLX_DIR)" ]; then \
-		echo "$(RED)Deleting MiniLibX folder...$(RESET)"; \
+		echo -e "$(RED)Deleting MiniLibX folder...$(RESET)"; \
 		$(RM) $(MLX_DIR); \
 	fi
-	@echo "$(GREEN)[DONE]$(RESET) Full clean complete."
+	@echo -e "$(GREEN)[DONE]$(RESET) Full clean complete."
 
 re: fclean all
-	@echo "$(BLUE)Rebuilding project...$(RESET)"
-	@echo "$(GREEN)[DONE]$(RESET) Rebuild complete."
+	@echo -e "$(BLUE)Rebuilding project...$(RESET)"
+	@echo -e "$(GREEN)[DONE]$(RESET) Rebuild complete."
 
 $(MLX_DIR):
-	@echo "$(DARK_GREY)Cloning MiniLibX...$(RESET)"
-	@echo -n "$(DARK_GREY)"
+	@echo -e "$(DARK_GREY)Cloning MiniLibX...$(RESET)"
+	@echo -e -n "$(DARK_GREY)"
 	@git clone $(MLX_REPO) $(MLX_DIR)
-	@echo -n "$(RESET)"
-	@echo "$(YELLOW)Configuring and compiling MiniLibX...$(RESET)"
+	@echo -e -n "$(RESET)"
+	@echo -e "$(YELLOW)Configuring and compiling MiniLibX...$(RESET)"
 	@cd $(MLX_DIR) && ./configure
-	@echo "$(GREEN)\n\n[DONE]$(RESET) $(YELLOW)MiniLibX installed and set up\n\n$(RESET)"
-	@echo -n "$(P_CLEAR_SCREEN) \n"
+	@echo -e "$(GREEN)\n\n[DONE]$(RESET) $(YELLOW)MiniLibX installed and set up\n\n$(RESET)"
+	@echo -e -n "$(P_CLEAR_SCREEN) \n"
 
-$(MLX_NAME): $(MLX_DIR)
 
 invalid_maps: $(NAME)
 	@clear
 	@if [ ! -x ./$(NAME) ]; then \
-		echo "$(RED)Error: $(NAME) is not executable$(RESET)"; \
+		echo -e "$(RED)Error: $(NAME) is not executable$(RESET)"; \
 		exit 1; \
 	fi
 	@bash $(TEST_SCRIPT_WRONG_MAPS) ./$(NAME)
@@ -165,38 +163,38 @@ invalid_maps: $(NAME)
 basic_test: $(NAME)
 	@clear
 	@if [ ! -x ./$(NAME) ]; then \
-		echo "$(RED)Error: $(NAME) is not executable$(RESET)"; \
+		echo -e "$(RED)Error: $(NAME) is not executable$(RESET)"; \
 		exit 1; \
 	fi
 	@valgrind --leak-check=full --track-fds=yes --track-origins=yes ./$(NAME) ./scenes/default_scene.rt
 
 cartman:
-	@echo "$(YELLOW)                       _.-**-._$(RESET)"
-	@echo "$(BLUE)                    _,$(YELLOW)(        )$(BLUE),_$(RESET)"
-	@echo "$(BLUE)                 .-\"   $(YELLOW)'------'$(BLUE)   \"-.$(RESET)"
-	@echo "$(BLUE)              .-'                    '-.$(RESET)"
-	@echo "$(BLUE)            .'                          '.$(RESET)"
-	@echo "$(BLUE)          .'    $(YELLOW)__.--**'\"\"\"\"\"\"'**--.__    $(BLUE)'.$(RESET)"
-	@echo "$(BLUE)         /$(YELLOW)_.-*\"'__.--**'\"\"\"\"\"\"'**--.__'\"*-._$(BLUE)\\ $(RESET)"
-	@echo "$(YELLOW)        /_..-*\"'   $(RESET).-*\"*-.  .-*\"*-.$(YELLOW)   '\"*-.._\\ $(RESET)"
-	@echo "$(BEIGE)       :          $(RESET)/       ;:       \          $(BEIGE);		$(RED)      \"I'm not fat, I'm festively plump!\"           $(RESET)"
-	@echo "$(BEIGE)       :         $(RESET):     $(DARK_BLUE)*  $(RESET)!!  $(DARK_BLUE)*     $(RESET):         $(BEIGE);$(RESET)"
-	@echo "$(BEIGE)        \        $(RESET)'.     .'  '.     .'        $(BEIGE)/$(RESET)"
-	@echo "$(BEIGE)         \         $(RESET)'-.-'      '-.-'         $(BEIGE)/$(RESET)"
-	@echo "$(RED)      .-*''.                              .'-.$(RESET)"
-	@echo "$(RED)   .-'      '.                          .'    '.$(RESET)"
-	@echo "$(RED)  :           '-.        $(BEIGE)_.._$(RED)        .-'        '$(YELLOW)._$(RESET)"
-	@echo "$(YELLOW) ;\"*-._          $(RED)'-._  $(DARK_BLUE)--___ $(BEIGE)\`   $(RED)_.-'        $(YELLOW)_.*'  '*.$(RESET)"
-	@echo "$(YELLOW):      '.            $(RED)\`\"*-.__.-*\"\`           $(YELLOW)(         :$(RESET)"
-	@echo "$(YELLOW) ;      ;                 $(DARK_BLUE)*|$(YELLOW)                 '-.     ;$(RESET)"
-	@echo "$(YELLOW)  '---*'                   $(DARK_BLUE)|$(YELLOW)                    \"\"--'$(RESET)"
-	@echo "$(RED)   :                      $(DARK_BLUE)*|$(RED)                      :$(RESET)"
-	@echo "$(RED)   '.                      $(DARK_BLUE)|$(RED)                     .'$(RESET)"
-	@echo "$(RED)     '.._                 $(DARK_BLUE)*|$(RED)        ____----.._-'$(RESET)"
-	@echo "$(BROWN)      \  $(RED)\"\"\"----_____------$(DARK_BLUE)'$(RED)-----\"\"\"$(BROWN)         /$(RESET)"
-	@echo "$(BROWN)       \  $(DARK_BLUE)__..-------.._        ___..---._  $(BROWN)/$(RESET)"
-	@echo "$(DARK_BLUE)       :'\"              '-..--''          \"';$(RESET)"
-	@echo "$(DARK_BLUE)        '\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"' '\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"'$(RESET)"
+	@echo -e "$(YELLOW)                       _.-**-._$(RESET)"
+	@echo -e "$(BLUE)                    _,$(YELLOW)(        )$(BLUE),_$(RESET)"
+	@echo -e "$(BLUE)                 .-\"   $(YELLOW)'------'$(BLUE)   \"-.$(RESET)"
+	@echo -e "$(BLUE)              .-'                    '-.$(RESET)"
+	@echo -e "$(BLUE)            .'                          '.$(RESET)"
+	@echo -e "$(BLUE)          .'    $(YELLOW)__.--**'\"\"\"\"\"\"'**--.__    $(BLUE)'.$(RESET)"
+	@echo -e "$(BLUE)         /$(YELLOW)_.-*\"'__.--**'\"\"\"\"\"\"'**--.__'\"*-._$(BLUE)\\ $(RESET)"
+	@echo -e "$(YELLOW)        /_..-*\"'   $(RESET).-*\"*-.  .-*\"*-.$(YELLOW)   '\"*-.._\\ $(RESET)"
+	@echo -e "$(BEIGE)       :          $(RESET)/       ;:       \          $(BEIGE);		$(RED)      \"I'm not fat, I'm festively plump!\"           $(RESET)"
+	@echo -e "$(BEIGE)       :         $(RESET):     $(DARK_BLUE)*  $(RESET)!!  $(DARK_BLUE)*     $(RESET):         $(BEIGE);$(RESET)"
+	@echo -e "$(BEIGE)        \        $(RESET)'.     .'  '.     .'        $(BEIGE)/$(RESET)"
+	@echo -e "$(BEIGE)         \         $(RESET)'-.-'      '-.-'         $(BEIGE)/$(RESET)"
+	@echo -e "$(RED)      .-*''.                              .'-.$(RESET)"
+	@echo -e "$(RED)   .-'      '.                          .'    '.$(RESET)"
+	@echo -e "$(RED)  :           '-.        $(BEIGE)_.._$(RED)        .-'        '$(YELLOW)._$(RESET)"
+	@echo -e "$(YELLOW) ;\"*-._          $(RED)'-._  $(DARK_BLUE)--___ $(BEIGE)\`   $(RED)_.-'        $(YELLOW)_.*'  '*.$(RESET)"
+	@echo -e "$(YELLOW):      '.            $(RED)\`\"*-.__.-*\"\`           $(YELLOW)(         :$(RESET)"
+	@echo -e "$(YELLOW) ;      ;                 $(DARK_BLUE)*|$(YELLOW)                 '-.     ;$(RESET)"
+	@echo -e "$(YELLOW)  '---*'                   $(DARK_BLUE)|$(YELLOW)                    \"\"--'$(RESET)"
+	@echo -e "$(RED)   :                      $(DARK_BLUE)*|$(RED)                      :$(RESET)"
+	@echo -e "$(RED)   '.                      $(DARK_BLUE)|$(RED)                     .'$(RESET)"
+	@echo -e "$(RED)     '.._                 $(DARK_BLUE)*|$(RED)        ____----.._-'$(RESET)"
+	@echo -e "$(BROWN)      \  $(RED)\"\"\"----_____------$(DARK_BLUE)'$(RED)-----\"\"\"$(BROWN)         /$(RESET)"
+	@echo -e "$(BROWN)       \  $(DARK_BLUE)__..-------.._        ___..---._  $(BROWN)/$(RESET)"
+	@echo -e "$(DARK_BLUE)       :'\"              '-..--''          \"';$(RESET)"
+	@echo -e "$(DARK_BLUE)        '\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"' '\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"'$(RESET)"
 
 
 .PHONY: all clean fclean re libx invalid_maps basic_test cartman
