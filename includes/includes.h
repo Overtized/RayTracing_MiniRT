@@ -30,5 +30,6 @@
 # include "My_libft.h"
 # include "structs.h"
 # include "miniRT.h"
+# include "pthread.h"
 
 #endif

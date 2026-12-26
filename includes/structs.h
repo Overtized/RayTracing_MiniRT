@@ -192,6 +192,7 @@ typedef struct s_object
 	struct s_object	*next;
 }	t_object;
 
+
 typedef struct s_cont_n
 {
 	t_object		*obj;
@@ -237,6 +238,15 @@ typedef struct s_scene
 	t_ambient_light	*ambient_light;
 	t_mat			materials[3];
 }	t_scene;
+
+typedef struct s_thread_data
+{
+	t_data	*img;
+	t_scene	*scene;
+	int		y_start;
+	int		y_end;
+	bool	error;
+}	t_thread_data;
 
 typedef struct s_vars
 {

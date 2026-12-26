@@ -51,38 +51,75 @@ static void	camera_ray(t_camera *cam, int x, int y, t_ray *ray)
 	origin_w_sp = multiply_m_by_m(&cam->inv_tranform, make_point(0, 0, 0, 0));
 	ray->og = origin_w_sp;
 	ray->dir = normalize_vector(sub_two_points(pixel_w_sp, origin_w_sp));
-	return ;
 }
 
-static bool	fill_image(t_data *img, t_scene *scene)
+static void	*render_chunk(void *arg)
 {
-	int		x;
-	int		y;
-	t_ray	ray;
-	t_color	color;
+	t_thread_data	*d;
+	int				x;
+	int				y;
+	t_ray			ray;
+	t_color			color;
 
-	y = -1;
-	ray = create_ray(make_point(0, 0, 0, GREEN), make_vector(0, 0, 0, GREEN)); // make an initial ray vector
-	while (++y < WINDOW_Y) // cover the whole image from top to bottom, left to right
+	d = (t_thread_data *)arg;
+	d->error = false;
+	ray = create_ray(make_point(0, 0, 0, GREEN), make_vector(0, 0, 0, GREEN));
+	y = d->y_start - 1;
+	while (++y < d->y_end)
 	{
 		x = -1;
 		while (++x < WINDOW_X)
 		{
-			reset_color(&color); // color ressetting for garbage values
-			if (x == 0 && y % 10 == 0)
-				printf("Calcul de la ligne Y : %d / %d\n", y, WINDOW_Y);
-			camera_ray(scene->camera, x, y, &ray); // point the ray in the camera facing direction
-			if (ray.error)
-				return (write_err("ray error"), false);
-			if (!color_at(scene, &ray, &color)) // color the pixel based on the ray reaction or non reaction to things in its way (things get interesting here)
-				return (write_err("color at function failure\n"), false);
-			put_one_pixel(img, x, y, color_to_hex(color)); // put the pixel out on display
+			reset_color(&color);
+			camera_ray(d->scene->camera, x, y, &ray);
+			if (ray.error || !color_at(d->scene, &ray, &color))
+			{
+				d->error = true;
+				return (NULL);
+			}
+			put_one_pixel(d->img, x, y, color_to_hex(color));
 		}
 	}
-	return (true);
+	return (NULL);
 }
 
-bool	create_image(t_data *img, t_vars *vars, t_scene *scene) // classic minilibx pipeline make a new image get its address value and put it to display
+static bool	fill_image(t_data *img, t_scene *scene)
+{
+	pthread_t		threads[NUM_THREADS];
+	t_thread_data	data[NUM_THREADS];
+	int				i;
+	int				rows;
+	bool			ok;
+
+	rows = WINDOW_Y / NUM_THREADS;
+	i = -1;
+	while (++i < NUM_THREADS)
+	{
+		data[i].img = img;
+		data[i].scene = scene;
+		data[i].y_start = i * rows;
+		if (i == NUM_THREADS - 1)
+			data[i].y_end = WINDOW_Y;
+		else
+			data[i].y_end = (i + 1) * rows;
+		if (pthread_create(&threads[i], NULL, render_chunk, &data[i]) != 0){
+			while (--i >= 0)
+				pthread_join(threads[i], NULL);
+			return (write_err("pthread_create failure\n"), false);
+		}
+	}
+	ok = true;
+	i = -1;
+	while (++i < NUM_THREADS)
+	{
+		pthread_join(threads[i], NULL);
+		if (data[i].error)
+			ok = false;
+	}
+	return (ok);
+}
+
+bool	create_image(t_data *img, t_vars *vars, t_scene *scene)
 {
 	if (!scene || !scene->camera)
 		return (write_err("Error: No camera found in scene.\n"), false);
@@ -92,7 +129,7 @@ bool	create_image(t_data *img, t_vars *vars, t_scene *scene) // classic minilibx
 	img->addr = mlx_get_data_addr(img->img, &img->bpp, &img->ll, &img->endian);
 	if (!img || !img->addr)
 		return (write_err("get_data_addr failure\n"), false);
-	if (!fill_image(img, scene)) // this is where magic happens
+	if (!fill_image(img, scene))
 		return (write_err("fill image failure\n"), false);
 	mlx_put_image_to_window(vars->mlx, vars->win, vars->img.img, 0, 0);
 	return (true);

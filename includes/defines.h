@@ -64,21 +64,11 @@
 # define Z_STEP		0.01
 # define ANGLE_STEP	0.1
 
-// # define HEIGHT_MAX	500
-// # define WIDTH_MAX	500
-// # define DEPTH_MAX	500
-// # define LEFT			0xff51
-// # define UP				0xff52
-// # define RIGHT			0xff53
-// # define DOWN			0xff54
-// # define I				0x0069
-// # define O				0x006f
-// # define M				0x006d
-// # define U				0x0075
-// # define X				0x0078
-// # define Z				0x007a
-
 # define P_EPS	0.0001
+
+# ifndef NUM_THREADS
+#  define NUM_THREADS 4
+# endif
 
 // refraction indices
 # define VACUUM 1

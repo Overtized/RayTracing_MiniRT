@@ -32,10 +32,11 @@ OBJS	:=	$(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o) )
 
 DEPS	:=	$(OBJS:%.o=%.d)
 
+THREADS := $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 4)
 MAKE	:=	make #-j4#j$(nproc)
 MKDIR	:=	mkdir -p
 CC		:=	cc
-CFLAGS	:=	-Wall -Wextra -Werror -O3 -fno-builtin #-g
+CFLAGS	:=	-Wall -Wextra -Werror -O3 -fno-builtin -DNUM_THREADS=$(THREADS) #-g
 LDFLAGS	:=	
 LDLIBS	:=	
 INCS	:=	-I./includes/
