@@ -1,6 +1,6 @@
 # *This project has been created as part of the 42 curriculum by mchanlia, lchiche*
 
-![cbox_with_sphere](cbox_with_sphere.jpg)
+![cbox_with_sphere](ressources/cbox_with_sphere.jpg)
 
 # <span style="color:lime">MiniRT</span>
 
