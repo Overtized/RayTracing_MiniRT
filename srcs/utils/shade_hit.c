@@ -49,26 +49,28 @@ static t_color	compute_reflectance(t_color *colors, t_comps *comps)
 
 t_color	shade_hit(t_scene *scene, t_comps *comps, int ref_lim)
 {
+	t_color	base;
 	t_color	colors[4];
 	t_light	*current_light;
 
-	colors[0] = comps->obj->materia.intensity;
+	if (comps->obj->type == OBJ_CYLINDER && comps->obj->materia.intensity.r == 1.0 && comps->obj->materia.intensity.g == 1.0 && comps->obj->materia.intensity.b == 1.0)
+		return (comps->obj->materia.intensity);
+	base = comps->obj->materia.intensity;
 	if (comps->obj->has_pattern)
-		colors[0] = get_patt_obj(&comps->obj->pattern,
-				&comps->over_p, comps->obj); // check for pattern on object (stripes for example)
-	colors[0] = comp_amb(scene, &colors[0], &comps->obj->materia); // compute ambiant light
+		base = get_patt_obj(&comps->obj->pattern, &comps->over_p, comps->obj);
+	colors[0] = comp_amb(scene, &base, &comps->obj->materia);
 	current_light = scene->light;
 	while (current_light)
 	{
-		if (!is_shadowed(scene, &comps->over_p, current_light)) // is the object positioned in a shadowed area ? if so it will have consequences
-			colors[0] = sum_two_colors (colors[0],
-					color_point(current_light, comps, &colors[0]));
+		if (!is_shadowed(scene, &comps->over_p, current_light))
+			colors[0] = sum_two_colors(colors[0],
+					color_point(current_light, comps, &base));
 		current_light = current_light->next;
 	}
-	colors[1] = reflected_color(scene, comps, ref_lim - 1); // reflected
-	refract_c(scene, comps, ref_lim - 1, &colors[2]); // refracted
+	colors[1] = reflected_color(scene, comps, ref_lim - 1);
+	refract_c(scene, comps, ref_lim - 1, &colors[2]);
 	if (comps->obj->materia.reflective > 0.0
 		&& comps->obj->materia.transparency > 0.0)
-		return (compute_reflectance(colors, comps)); // reflectance value
-	return (sum_two_colors(colors[0], colors[1])); // final value
+		return (compute_reflectance(colors, comps));
+	return (sum_two_colors(colors[0], colors[1]));
 }

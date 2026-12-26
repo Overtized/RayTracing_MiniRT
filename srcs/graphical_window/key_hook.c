@@ -67,6 +67,7 @@ void	init_key_hook(t_vars *vars)
 	mlx_hook(vars->win, ESCAPE_CROSS, 0, (int (*)(void))(void *)close_window, vars);
 	mlx_key_hook(vars->win, key_hook, vars);
 }
+
 // vars->tab_fct[I] = (void *)zoom_in;
 // vars->tab_fct[O] = (void *)zoom_out;
 // vars->tab_fct[P] = (void *)change_proj;

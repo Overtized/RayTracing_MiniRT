@@ -71,7 +71,7 @@ int	toggle_stripes(void *param)
 	t_vars		*vars;
 	t_scene		*scene;
 	t_object	*obj;
-	static bool	pressed = true;
+	static bool	pressed = false;
 
 	vars = (t_vars *)param;
 	scene = vars->scene;

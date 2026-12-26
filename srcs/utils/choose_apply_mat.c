@@ -75,7 +75,6 @@ void	choose_materia(t_object *obj_list, t_mat *materials)
 		else if (cursor->type == OBJ_SPHERE)
 			cursor->pattern = new_patt(make_color(1, 0, 0),
 					make_color(0.2, 1, 0.8), 1, GRADIENT);
-		cursor->has_pattern = true;
 		apply_intensity(cursor, materials);
 		check_special_case(cursor);
 		cursor = cursor->next;

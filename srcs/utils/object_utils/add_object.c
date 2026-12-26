@@ -18,4 +18,5 @@ void	add_object(t_object **list, t_object *new)
 		return ;
 	new->next = *list;
 	*list = new;
+	return ;
 }

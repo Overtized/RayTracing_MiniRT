@@ -12,7 +12,7 @@
 
 #include "includes.h"
 
-static int	render_loop(t_vars *mlx)
+static void	render_loop(t_vars *mlx)
 {
 	if (mlx->need_redraw)
 	{
@@ -22,11 +22,11 @@ static int	render_loop(t_vars *mlx)
 		{
 			mlx->error = true;
 			mlx_loop_end(mlx->mlx);
-			return (1);
+			return ;
 		}
 		mlx->need_redraw = false;
 	}
-	return (0);
+	return ;
 }
 
 bool	mainwindow(t_scene *scene)

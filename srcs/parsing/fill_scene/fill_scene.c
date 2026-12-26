@@ -58,7 +58,7 @@ t_scene	*fill_scene(char **av)
 	line_map = get_next_line(fd);
 	while (line_map) // go line over line
 	{
-		if (line_map[0] && line_map[0] != '\n')
+		if (line_map[0] && line_map[0] != '\n' && line_map[0] != '#')
 		{
 			if (fill_line(scene, line_map, &obj_idx))
 				return (write_err("Error\n\t malloc error"), free_scene(scene),

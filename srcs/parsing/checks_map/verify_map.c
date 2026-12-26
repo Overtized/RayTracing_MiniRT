@@ -51,7 +51,7 @@ bool	verify_map(char *map_name)
 	line_map = get_next_line(fd);
 	while (line_map)
 	{
-		if (line_map[0] && line_map[0] != '\n')
+		if (line_map[0] && line_map[0] != '\n' && line_map[0] != '#')
 		{
 			is_empty = false;
 			if (verify_line(line_map))
