@@ -33,12 +33,12 @@ t_mat	create_glass_materia(void)
 
 	new.intensity = make_color(1, 1, 1);
 	new.amb_ratio = 0.0;
-	new.dif_ratio = 0.005;
-	new.spe_ratio = 0.9;
-	new.reflective = 0.4;
-	new.transparency = 0.9;
-	new.refractive_index = GLASS;
-	new.shiny = 200.0;
+	new.dif_ratio = 0.0;
+	new.spe_ratio = 1.0;
+	new.reflective = 0.1;
+	new.transparency = 0.95;
+	new.refractive_index = AIR;
+	new.shiny = 300.0;
 	return (new);
 }
 
