@@ -199,6 +199,7 @@ bool		check_camera(char **args, int nb_arg);
 bool		check_light(char **args, int nb_arg);
 bool		check_plane(char **args, int nb_arg);
 bool		check_sphere(char **args, int nb_arg);
+bool		check_cube(char **args, int nb_arg);
 bool		check_cylinder_cone(char **args, int nb_arg);
 bool		check_rgb(char *arg);
 bool		check_pos(char *arg);
@@ -220,6 +221,7 @@ bool		fill_plane(t_scene *scene, char **input, size_t obj_idx);
 bool		fill_sphere(t_scene *scene, char **input, size_t obj_idx);
 bool		fill_cylinder(t_scene *scene, char **input, size_t obj_idx);
 bool		fill_cone(t_scene *scene, char **input, size_t obj_idx);
+bool		fill_cube(t_scene *scene, char **input, size_t obj_idx);
 bool		fill_light_ratio(float *light_ratio, char *input);
 bool		fill_rgb(t_color *color, char *input);
 bool		fill_vec3(t_vec3 *vec3, char *input);
@@ -238,11 +240,14 @@ bool		sp_inter(double *det, t_ray *ray, t_object *obj, t_it **it_list);
 bool		pl_inter(t_ray *ray, t_object *obj, t_it **it_list);
 bool		cy_inter(double *det, t_ray *ray, t_object *obj, t_it **it_list);
 bool		co_inter(double *det, t_ray *ray, t_object *obj, t_it **it_list);
+bool		cu_inter(double *det, t_ray *ray, t_object *obj, t_it **it_list);
+
 
 //get_inv_transfo
 t_matrix	get_inv_transfo_sp(t_object *obj);
 t_matrix	get_inv_transfo_pl(t_object *obj);
 t_matrix	get_inv_transfo_cy(t_object *obj);
+t_matrix	get_inv_transfo_cu(t_object *obj);
 t_matrix	get_inv_transfo_co(t_object *obj);
 t_matrix	get_inv_transfo_pattern(t_pattern *pattern);
 t_color		get_patt_obj(t_pattern *pattern, t_point *world_p, t_object *obj);

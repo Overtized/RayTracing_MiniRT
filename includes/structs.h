@@ -18,7 +18,8 @@ typedef enum e_objtype
 	OBJ_SPHERE,
 	OBJ_PLANE,
 	OBJ_CYLINDER,
-	OBJ_CONE
+	OBJ_CONE,
+	OBJ_CUBE
 }	t_objtype;
 
 typedef enum t_pat_type
@@ -177,6 +178,16 @@ typedef struct s_cone
 	bool	closed;
 	double	h;
 }	t_cone;
+
+typedef struct s_cube
+{
+	t_point	pos;
+	t_point	orientation;
+	double	width;
+	double	height;
+	double	depth;
+	t_color	color;
+}	t_cube;
 
 typedef struct s_object
 {

@@ -87,6 +87,11 @@ static bool	handle_non_pl(t_object *obj, t_ray *world_ray, t_it **it_list)
 		if (!co_inter(&determinant, &local_ray, obj, it_list))
 			return (write_err("cone intersect failure"), false);
 	}
+	else if (obj->type == OBJ_CUBE)
+	{
+		if (!cu_inter(&determinant, &local_ray, obj, it_list))
+			return (write_err("cone intersect failure"), false);
+	}
 	return (true);
 }
 
@@ -103,7 +108,7 @@ t_it	*intersect(t_object *obj, t_ray *world_ray, bool *error)
 				return (write_err("plane intersect fail"), *error = true, NULL);
 		}
 		else if (obj->type == OBJ_SPHERE || obj->type == OBJ_CYLINDER
-			|| obj->type == OBJ_CONE)
+			|| obj->type == OBJ_CONE || obj->type == OBJ_CUBE)
 		{
 			if (!handle_non_pl(obj, world_ray, &it_list))
 				return (*error = true, NULL);

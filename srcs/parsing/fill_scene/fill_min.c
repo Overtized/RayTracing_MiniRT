@@ -94,6 +94,35 @@ bool	fill_cylinder(t_scene *scene, char **input, size_t obj_idx)
 	return (add_object(&scene->objects, new_obj), false);
 }
 
+bool	fill_cube(t_scene *scene, char **input, size_t obj_idx)
+{
+	t_object	*new_obj;
+	t_cube		*new_cube;
+
+	new_cube = ft_calloc(1, sizeof(t_cube));
+	if (!new_cube)
+		return (ft_free_double_char(input), true);
+	if (fill_vec3(&new_cube->pos.p, input[1])
+		|| fill_vec3(&new_cube->orientation.p, input[2]))
+		return (free(new_cube), ft_free_double_char(input), true);
+	else if (fill_unfloat(&new_cube->width, input[3])
+		|| fill_unfloat(&new_cube->height, input[4])
+		|| fill_unfloat(&new_cube->depth, input[5]))
+		return (free(new_cube), ft_free_double_char(input), true);
+	else if (fill_rgb(&new_cube->color, input[6]))
+		return (free(new_cube), ft_free_double_char(input), true);
+	ft_free_double_char(input);
+	new_obj = new_object(OBJ_CUBE, new_cube, obj_idx);
+	if (!new_obj)
+		return (free(new_cube), true);
+	new_obj->has_pattern = false;
+	new_obj->inv_m = get_inv_transfo_cu(new_obj);
+	new_obj->trans_inv_m = cpy_matrix(&new_obj->inv_m);
+	transpose_matrix(&new_obj->trans_inv_m);
+	return (add_object(&scene->objects, new_obj), false);
+}
+
+
 bool	fill_cone(t_scene *scene, char **input, size_t obj_idx)
 {
 	t_object	*new_obj;

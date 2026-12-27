@@ -24,7 +24,7 @@ SRCS	:=	main.c \
 																		 multiply_matrices.c multiply_matrix_by_tuple.c multiply_matrix_identity.c \
 																		 multiply_tuple_identity.c transpose_matrix.c invert_matrix.c inverting_matrix_u.c  \
 																		 translate_matrix.c scale_matrix.c reflect_matrix.c rotate_x_matrix.c rotate_y_matrix.c rotate_z_matrix.c shearing_matrix.c) \
-										$(addprefix rays/, 				 ray.c cylinder_inter.c cone_inter.c ray_intersect.c intersect_lst.c get_hit.c transform_ray.c normal_at.c reflect.c fill_l_on_obj.c refract.c))
+										$(addprefix rays/, 				 ray.c cylinder_inter.c cone_inter.c cu_inter.c ray_intersect.c intersect_lst.c get_hit.c transform_ray.c normal_at.c reflect.c fill_l_on_obj.c refract.c))
 
 SRC		:=	$(addprefix $(SRC_DIR)/, $(SRCS))
 

@@ -37,6 +37,8 @@ static bool	fill_line(t_scene *scene, char *input, size_t	*obj_idx) // fill supp
 			return (fill_cylinder(scene, split_l, *obj_idx));
 		if (!ft_strcmp("co", split_l[0]))
 			return (fill_cone(scene, split_l, *obj_idx));
+		if (!ft_strcmp("cu", split_l[0]))
+			return (fill_cube(scene, split_l, *obj_idx));
 	}
 	return (free(split_l), true);
 }

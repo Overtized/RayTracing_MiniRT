@@ -62,3 +62,23 @@ bool	check_cylinder_cone(char **args, int nb_arg)
 	ft_free_double_char(args);
 	return (false);
 }
+bool	check_cube(char **args, int nb_arg)
+{
+	if (nb_arg != 7)
+		return (ft_free_double_char(args),
+			write_err("Error\n\tWrong number of arguments : "));
+	if (check_pos(args[1]))
+		return (ft_free_double_char(args), true);
+	else if (check_orientation(args[2]))
+		return (ft_free_double_char(args), true);
+	else if (check_unfloat(args[3]))
+		return (ft_free_double_char(args), write_err(" width : "));
+	else if (check_unfloat(args[4]))
+		return (ft_free_double_char(args), write_err(" height : "));
+	else if (check_unfloat(args[5]))
+		return (ft_free_double_char(args), write_err(" depth : "));
+	else if (check_rgb(args[6]))
+		return (ft_free_double_char(args), true);
+	ft_free_double_char(args);
+	return (false);
+}

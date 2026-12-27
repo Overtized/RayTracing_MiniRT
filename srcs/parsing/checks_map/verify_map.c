@@ -34,6 +34,8 @@ static bool	verify_line(char *line)
 		return (check_sphere(splited_l, nb_arg));
 	else if (!ft_strcmp("cy", splited_l[0]) || !ft_strcmp("co", splited_l[0]))
 		return (check_cylinder_cone(splited_l, nb_arg));
+	else if (!ft_strcmp("cu", splited_l[0]))
+		return (check_cube(splited_l, nb_arg));
 	free(splited_l);
 	return (write_err("Error\n\tUnknown object : "));
 }

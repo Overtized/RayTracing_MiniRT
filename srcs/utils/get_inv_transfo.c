@@ -40,6 +40,32 @@ t_matrix	get_inv_transfo_pl(t_object *obj)
 	return (inverse);
 }
 
+t_matrix	get_inv_transfo_cu(t_object *obj)
+{
+	t_cube		*cu;
+	t_matrix	mat[4];
+	t_matrix	tmp_m[4];
+	float		a[2];
+	float		ground_dist;
+
+	cu = (t_cube *)obj->data;
+	a[0] = atan2(-cu->orientation.p.x, cu->orientation.p.y);
+	ground_dist = sqrt(cu->orientation.p.x * cu->orientation.p.x
+			+ cu->orientation.p.y * cu->orientation.p.y);
+	a[1] = atan2(cu->orientation.p.z, ground_dist);
+	mat[0] = get_scaling_m
+		(cu->width / 2.0, cu->height / 2.0, cu->depth / 2.0);
+	mat[2] = rotate_z(a[0]);
+	mat[1] = rotate_x(a[1]);
+	mat[3] = get_translation_m(cu->pos.p.x, cu->pos.p.y, cu->pos.p.z);
+	multiply_matrices(&mat[2], &mat[0], &tmp_m[0]);
+	multiply_matrices(&mat[1], &tmp_m[0], &tmp_m[1]);
+	multiply_matrices(&mat[3], &tmp_m[1], &tmp_m[2]);
+	if (!invert_matrix(&tmp_m[2], &tmp_m[3]))
+		return (identity_matrix());
+	return (tmp_m[3]);
+}
+
 t_matrix	get_inv_transfo_cy(t_object *obj)
 {
 	t_cylinder	*cy;

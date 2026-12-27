@@ -32,6 +32,8 @@ static void	apply_intensity(t_object *cursor, t_mat *materials)
 		cursor->materia.intensity = ((t_plane *)cursor->data)->color;
 	else if (cursor->type == OBJ_CYLINDER)
 		cursor->materia.intensity = ((t_cylinder *)cursor->data)->color;
+	else if (cursor->type == OBJ_CUBE)
+		cursor->materia.intensity = ((t_cube *)cursor->data)->color;
 	else if (cursor->type == OBJ_CONE)
 		cursor->materia.intensity = ((t_cone *)cursor->data)->color;
 }
@@ -66,7 +68,7 @@ void	choose_materia(t_object *obj_list, t_mat *materials)
 	{
 		if (cursor->type == OBJ_PLANE)
 			cursor->pattern = create_checkerboard_pattern(1, STRIPES);
-		else if (cursor->type == OBJ_CYLINDER)
+		else if (cursor->type == OBJ_CYLINDER || cursor->type == OBJ_CUBE)
 			cursor->pattern = new_patt(make_color(1, 0, 0),
 					make_color(0.2, 1, 0.8), 1, GRADIENT);
 		else if (cursor->type == OBJ_CONE)
