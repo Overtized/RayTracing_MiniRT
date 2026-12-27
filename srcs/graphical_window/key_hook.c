@@ -30,6 +30,21 @@
 // 	vars->tab_fct[C] = (void *) reset_cam;// reset
 // }
 
+int	key_release(int keycode, void *param)
+{
+	t_vars	*vars;
+
+	vars = (t_vars *)param;
+	if (keycode == W || keycode == S || keycode == A
+		|| keycode == D || keycode == Q || keycode == E
+		|| keycode == T || keycode == G || keycode == Y || keycode == H || keycode == R || keycode == F)
+	{
+		vars->step = 1;
+		vars->need_redraw = true;
+	}
+	return (0);
+}
+
 void	init_fct(t_vars *vars)
 {
 	ft_memset(vars->tab_fct, 0, sizeof(vars->tab_fct));
@@ -65,7 +80,8 @@ void	init_key_hook(t_vars *vars)
 {
 	init_fct(vars);
 	mlx_hook(vars->win, ESCAPE_CROSS, 0, (int (*)(void))(void *)close_window, vars);
-	mlx_key_hook(vars->win, key_hook, vars);
+	mlx_hook(vars->win, 3, 1L << 1, (int (*)(void))(void *)key_release, vars);
+	mlx_hook(vars->win, 2, 1L << 0, (int (*)(void))(void *)key_hook, vars);
 }
 
 // vars->tab_fct[I] = (void *)zoom_in;

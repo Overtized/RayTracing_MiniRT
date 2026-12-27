@@ -180,6 +180,7 @@ bool		write_err(char *err);
 // # ----------------------------------------------- #
 
 void		init_key_hook(t_vars *vars);
+int			key_release(int keycode, void *param);
 void		init_fct(t_vars *vars);
 bool		create_image(t_data *img, t_vars *vars, t_scene *scene);
 int			close_window(void *param);

@@ -22,6 +22,7 @@ int	move_left(void *param)
 	camera_translate(scene->camera, -5, 0, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -36,6 +37,7 @@ int	move_right(void *param)
 	camera_translate(scene->camera, 5, 0, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -50,6 +52,7 @@ int	move_up(void *param)
 	camera_translate(scene->camera, 0, 5, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -64,6 +67,7 @@ int	move_down(void *param)
 	camera_translate(scene->camera, 0, -5, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }

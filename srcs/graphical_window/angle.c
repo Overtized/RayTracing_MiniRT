@@ -22,6 +22,7 @@ int	angle_right(void *param)
 	camera_rotate_y(scene->camera, 4);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -36,6 +37,7 @@ int	angle_left(void *param)
 	camera_rotate_y(scene->camera, -4);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -50,6 +52,7 @@ int	angle_up(void *param)
 	camera_rotate_x(scene->camera, -4);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -64,6 +67,7 @@ int	angle_down(void *param)
 	camera_rotate_x(scene->camera, 4);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }

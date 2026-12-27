@@ -246,6 +246,7 @@ typedef struct s_thread_data
 	int		y_start;
 	int		y_end;
 	bool	error;
+	int		step;
 }	t_thread_data;
 
 typedef struct s_vars
@@ -257,6 +258,7 @@ typedef struct s_vars
 	t_data			img;
 	t_scene			*scene;
 	bool			error;
+	int				step;
 }	t_vars;
 
 #endif

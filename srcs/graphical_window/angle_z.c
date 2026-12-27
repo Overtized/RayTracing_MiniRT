@@ -21,6 +21,7 @@ int	angle_minus_z(void *param)
 	scene = vars->scene;
 	camera_rotate_z(scene->camera, -4);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -34,6 +35,7 @@ int	angle_plus_z(void *param)
 	scene = vars->scene;
 	camera_rotate_z(scene->camera, 4);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }

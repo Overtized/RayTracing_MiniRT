@@ -29,6 +29,7 @@ int	step_in(void *param)
 	camera_translate(scene->camera, 0, 0, 5);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }
@@ -43,6 +44,7 @@ int	step_out(void *param)
 	camera_translate(scene->camera, 0, 0, -5);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
+	vars->step = 4;
 	vars->need_redraw = true;
 	return (0);
 }

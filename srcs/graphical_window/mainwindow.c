@@ -38,6 +38,7 @@ bool	mainwindow(t_scene *scene)
 	if (!vars.mlx)
 		return (false);
 	vars.need_redraw = true;
+	vars.step = 1;
 	vars.win = mlx_new_window(vars.mlx, WINDOW_X, WINDOW_Y, "MINI_RT 1500x750"); // init of the window with size parameter
 	if (!vars.win)
 		return (free(vars.mlx), false);

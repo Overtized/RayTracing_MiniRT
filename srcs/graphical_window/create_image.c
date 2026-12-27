@@ -53,6 +53,20 @@ static void	camera_ray(t_camera *cam, int x, int y, t_ray *ray)
 	ray->dir = normalize_vector(sub_two_points(pixel_w_sp, origin_w_sp));
 }
 
+static void	put_block(t_data *img, int x, int y, int step, int color)
+{
+	int	i;
+	int	j;
+
+	j = -1;
+	while (++j < step && y + j < WINDOW_Y)
+	{
+		i = -1;
+		while (++i < step && x + i < WINDOW_X)
+			put_one_pixel(img, x + i, y + j, color);
+	}
+}
+
 static void	*render_chunk(void *arg)
 {
 	t_thread_data	*d;
@@ -64,11 +78,11 @@ static void	*render_chunk(void *arg)
 	d = (t_thread_data *)arg;
 	d->error = false;
 	ray = create_ray(make_point(0, 0, 0, GREEN), make_vector(0, 0, 0, GREEN));
-	y = d->y_start - 1;
-	while (++y < d->y_end)
+	y = d->y_start;
+	while (y < d->y_end)
 	{
-		x = -1;
-		while (++x < WINDOW_X)
+		x = 0;
+		while (x < WINDOW_X)
 		{
 			reset_color(&color);
 			camera_ray(d->scene->camera, x, y, &ray);
@@ -77,13 +91,15 @@ static void	*render_chunk(void *arg)
 				d->error = true;
 				return (NULL);
 			}
-			put_one_pixel(d->img, x, y, color_to_hex(color));
+			put_block(d->img, x, y, d->step, color_to_hex(color));
+			x += d->step;
 		}
+		y += d->step;
 	}
 	return (NULL);
 }
 
-static bool	fill_image(t_data *img, t_scene *scene)
+static bool	fill_image(t_data *img, t_scene *scene, int step)
 {
 	pthread_t		threads[NUM_THREADS];
 	t_thread_data	data[NUM_THREADS];
@@ -98,6 +114,7 @@ static bool	fill_image(t_data *img, t_scene *scene)
 		data[i].img = img;
 		data[i].scene = scene;
 		data[i].y_start = i * rows;
+		data[i].step = step;
 		if (i == NUM_THREADS - 1)
 			data[i].y_end = WINDOW_Y;
 		else
@@ -129,7 +146,7 @@ bool	create_image(t_data *img, t_vars *vars, t_scene *scene)
 	img->addr = mlx_get_data_addr(img->img, &img->bpp, &img->ll, &img->endian);
 	if (!img || !img->addr)
 		return (write_err("get_data_addr failure\n"), false);
-	if (!fill_image(img, scene))
+	if (!fill_image(img, scene, vars->step))
 		return (write_err("fill image failure\n"), false);
 	mlx_put_image_to_window(vars->mlx, vars->win, vars->img.img, 0, 0);
 	return (true);

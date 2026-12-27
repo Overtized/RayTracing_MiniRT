@@ -70,6 +70,8 @@
 #  define NUM_THREADS 4
 # endif
 
+# define STEP 4
+
 // refraction indices
 # define VACUUM 1
 # define AIR 1.00029
