@@ -36,7 +36,7 @@ static int	color_to_hex(t_color c)
 	return (r << 16 | g << 8 | b);
 }
 
-static void	camera_ray(t_camera *cam, int x, int y, t_ray *ray)
+static void	camera_ray(t_camera *cam, double x, double y, t_ray *ray)
 {
 	double	world_x;
 	double	world_y;
@@ -44,13 +44,48 @@ static void	camera_ray(t_camera *cam, int x, int y, t_ray *ray)
 	t_point	pixel_w_sp;
 	t_point	origin_w_sp;
 
-	world_x = cam->half_width - (x + 0.5) * cam->pixel_size;
-	world_y = cam->half_height - (y + 0.5) * cam->pixel_size;
+	world_x = cam->half_width - x * cam->pixel_size;
+	world_y = cam->half_height - y * cam->pixel_size;
 	pixel_c = make_point(world_x, world_y, -1, 0);
 	pixel_w_sp = multiply_m_by_m(&cam->inv_tranform, pixel_c);
 	origin_w_sp = multiply_m_by_m(&cam->inv_tranform, make_point(0, 0, 0, 0));
 	ray->og = origin_w_sp;
 	ray->dir = normalize_vector(sub_two_points(pixel_w_sp, origin_w_sp));
+}
+
+static bool	sample_pixel(t_thread_data *d, int x, int y, t_color *out)
+{
+	t_ray	ray;
+	t_color	tmp;
+	int		i;
+	int		j;
+	int		n;
+
+	n = 1;
+	if (d->step == 1)
+		n = 2; // 2x2 = 4 rays per pixel (set to 3 for 9, 4 for 16)
+	reset_color(out);
+	ray = create_ray(make_point(0, 0, 0, GREEN), make_vector(0, 0, 0, GREEN));
+	j = -1;
+	while (++j < n)
+	{
+		i = -1;
+		while (++i < n)
+		{
+			reset_color(&tmp);
+			camera_ray(d->scene->camera,
+				x + (i + 0.5) / n, y + (j + 0.5) / n, &ray);
+			if (ray.error || !color_at(d->scene, &ray, &tmp))
+				return (false);
+			out->r += tmp.r;
+			out->g += tmp.g;
+			out->b += tmp.b;
+		}
+	}
+	out->r /= (n * n);
+	out->g /= (n * n);
+	out->b /= (n * n);
+	return (true);
 }
 
 static void	put_block(t_data *img, int x, int y, int step, int color)
@@ -72,21 +107,17 @@ static void	*render_chunk(void *arg)
 	t_thread_data	*d;
 	int				x;
 	int				y;
-	t_ray			ray;
 	t_color			color;
 
 	d = (t_thread_data *)arg;
 	d->error = false;
-	ray = create_ray(make_point(0, 0, 0, GREEN), make_vector(0, 0, 0, GREEN));
 	y = d->y_start;
 	while (y < d->y_end)
 	{
 		x = 0;
 		while (x < WINDOW_X)
 		{
-			reset_color(&color);
-			camera_ray(d->scene->camera, x, y, &ray);
-			if (ray.error || !color_at(d->scene, &ray, &color))
+			if (!sample_pixel(d, x, y, &color))
 			{
 				d->error = true;
 				return (NULL);
