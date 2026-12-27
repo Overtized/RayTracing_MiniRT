@@ -27,22 +27,40 @@ t_camera	*camera_rotate_y(t_camera *cam, float angle)
 	return (cam);
 }
 
+static t_point	rotate_around_axis(t_point v, t_point axis, float rad)
+{
+	float	c;
+	float	s;
+	float	dot;
+	t_point	cross;
+
+	c = cosf(rad);
+	s = sinf(rad);
+	dot = tupple_dot_product(axis, v);
+	cross = cross_product(axis, v);
+	return (make_vector(
+			v.p.x * c + cross.p.x * s + axis.p.x * dot * (1.0f - c),
+			v.p.y * c + cross.p.y * s + axis.p.y * dot * (1.0f - c),
+			v.p.z * c + cross.p.z * s + axis.p.z * dot * (1.0f - c),
+			0));
+}
+
 t_camera	*camera_rotate_x(t_camera *cam, float angle)
 {
 	float	rad;
-	float	old_y;
-	float	old_z;
+	t_point	forward;
+	t_point	right;
+	t_point	world_up;
+	t_point	next;
 
 	rad = angle * (M_PI / 180.0);
-	old_y = cam->orientation.p.y;
-	old_z = cam->orientation.p.z;
-	cam->orientation.p.y = old_y * cos(rad) - old_z * sin(rad);
-	cam->orientation.p.z = old_y * sin(rad) + old_z * cos(rad);
-	if (cam->orientation.p.y > 0.99)
-		cam->orientation.p.y = 0.99;
-	if (cam->orientation.p.y < -0.99)
-		cam->orientation.p.y = -0.99;
-	cam->orientation = normalize_vector(cam->orientation);
+	world_up = make_vector(0, 1, 0, 0);
+	forward = normalize_vector(cam->orientation);
+	right = normalize_vector(cross_product(world_up, forward));
+	next = normalize_vector(rotate_around_axis(forward, right, rad));
+	if (next.p.y > 0.99 || next.p.y < -0.99)
+		return (cam);
+	cam->orientation = next;
 	return (cam);
 }
 
@@ -76,7 +94,7 @@ t_camera	*camera_translate(t_camera *cam, float forward_amt,
 
 	world_up = make_vector(0, 1, 0, 0);
 	forward = normalize_vector(cam->orientation);
-	right = normalize_vector(cross_product(forward, world_up));
+	right = normalize_vector(cross_product(world_up, forward));
 	cam->pos.p.x += forward.p.x * forward_amt
 		+ right.p.x * right_amt + world_up.p.x * up_amt;
 	cam->pos.p.y += forward.p.y * forward_amt
