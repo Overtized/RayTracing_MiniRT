@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "miniRT.h"
+#include "includes.h"
 
 t_camera	*camera_rotate_y(t_camera *cam, float angle)
 {
@@ -67,8 +67,21 @@ t_camera	*reset_camera_position(t_camera *cam)
 	return (cam);
 }
 
-t_camera	*camera_translate(t_camera *cam, float x, float y, float z)
+t_camera	*camera_translate(t_camera *cam, float forward_amt,
+		float right_amt, float up_amt)
 {
-	cam->pos = transl_transf (x, y, z, cam->pos);
+	t_point	forward;
+	t_point	right;
+	t_point	world_up;
+
+	world_up = make_vector(0, 1, 0, 0);
+	forward = normalize_vector(cam->orientation);
+	right = normalize_vector(cross_product(forward, world_up));
+	cam->pos.p.x += forward.p.x * forward_amt
+		+ right.p.x * right_amt + world_up.p.x * up_amt;
+	cam->pos.p.y += forward.p.y * forward_amt
+		+ right.p.y * right_amt + world_up.p.y * up_amt;
+	cam->pos.p.z += forward.p.z * forward_amt
+		+ right.p.z * right_amt + world_up.p.z * up_amt;
 	return (cam);
 }

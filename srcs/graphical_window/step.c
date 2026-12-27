@@ -26,7 +26,7 @@ int	step_in(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, 0, 0, 5);
+	camera_translate(scene->camera, 5, 0, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
@@ -41,7 +41,7 @@ int	step_out(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, 0, 0, -5);
+	camera_translate(scene->camera, -5, 0, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;

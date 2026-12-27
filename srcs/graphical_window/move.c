@@ -19,7 +19,7 @@ int	move_left(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, -5, 0, 0);
+	camera_translate(scene->camera, 0, -5, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
@@ -36,7 +36,7 @@ int	move_right(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, 5, 0, 0);
+	camera_translate(scene->camera, 0, 5, 0);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
@@ -53,7 +53,7 @@ int	move_up(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, 0, 5, 0);
+	camera_translate(scene->camera, 0, 0, 5);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
@@ -70,7 +70,7 @@ int	move_down(void *param)
 
 	vars = (t_vars *)param;
 	scene = vars->scene;
-	camera_translate(scene->camera, 0, -5, 0);
+	camera_translate(scene->camera, 0, 0, -5);
 	compute_basics_cam(scene->camera);
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
