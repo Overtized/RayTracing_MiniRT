@@ -270,6 +270,13 @@ typedef struct s_vars
 	t_scene			*scene;
 	bool			error;
 	int				step;
+	bool			mouse_down;
+	int				mouse_x;
+	int				mouse_y;
+	bool			need_sharp;
+	long			last_move_ms;
+	long			last_render_ms;
+	bool			key_down[MOVE_KEYS_COUNT];
 }	t_vars;
 
 #endif

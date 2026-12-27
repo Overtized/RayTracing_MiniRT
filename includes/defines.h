@@ -67,10 +67,16 @@
 # define P_EPS	0.0001
 
 # ifndef NUM_THREADS
-#  define NUM_THREADS 4
+#  define NUM_THREADS	4
 # endif
 
-# define STEP 4
+# define STEP	4
+# define MOVE_KEYS_COUNT	12
+
+#define MOUSE_DEADZONE	8
+#define MOUSE_SENS		0.02
+# define SHARP_DELAY_MS	650
+# define MOVE_FRAME_MS 33
 
 // refraction indices
 # define VACUUM 1

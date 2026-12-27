@@ -13,10 +13,10 @@ OBJ_DIR		:=	.obj
 
 SRCS	:=	main.c \
 			$(addprefix $(PRINT_DIR)/,					term_write_funcs.c print_p_attributes.c print_scene.c print_intersect.c print_matrix.c) \
-			$(addprefix $(GW_DIR)/,						key_hook.c mainwindow.c create_image.c close_window.c put_one_pixel.c angle.c move.c step.c angle_z.c) \
+			$(addprefix $(GW_DIR)/,						key_hook.c mainwindow.c create_image.c close_window.c put_one_pixel.c angle.c move.c step.c angle_z.c mouse_hook.c) \
 			$(addprefix $(PARSING_DIR)/, $(addprefix	checks_map/, verify_all.c verify_map.c check_maj.c check_min.c different_tests.c check_unfloat.c) \
 										 $(addprefix	fill_scene/, basic_fill_funcs.c fill_maj.c fill_min.c fill_scene.c cam_view_transform.c)) \
-			$(addprefix $(UTILS_DIR)/,					determine_n.c determine_n_u.c get_inv_transfo.c instance_matrix.c count_strs.c truncate_at.c try_values.c free_scene.c choose_apply_mat.c create_materials.c prepare_computations.c shade_hit.c color_at.c \
+			$(addprefix $(UTILS_DIR)/,					determine_n.c determine_n_u.c get_inv_transfo.c instance_matrix.c count_strs.c truncate_at.c try_values.c free_scene.c choose_apply_mat.c create_materials.c prepare_computations.c shade_hit.c color_at.c delay.c \
 										$(addprefix 	object_utils/, add_object.c tranform_cam.c free_object.c new_object.c return_object.c obj_lst_size.c create_sphere.c transform_object.c  add_light.c free_lights.c container_utils.c)\
 										$(addprefix 	colors/,		 make_color.c color_arithmetics.c color_point.c create_pattern.c get_pattern.c blend_color.c) \
 										$(addprefix 	vectors_points/, tupple_vec_product.c tupple_math.c make_point.c make_vector.c compare_points.c points_arithmetics.c tupples_utils.c ) \

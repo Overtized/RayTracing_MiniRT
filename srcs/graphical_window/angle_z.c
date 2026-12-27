@@ -23,6 +23,8 @@ int	angle_minus_z(void *param)
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
 	vars->need_redraw = true;
+	vars->need_sharp = true;
+	vars->last_move_ms = get_time_ms();
 	return (0);
 }
 
@@ -37,5 +39,7 @@ int	angle_plus_z(void *param)
 	compute_pixel_size(scene->camera);
 	vars->step = 4;
 	vars->need_redraw = true;
+	vars->need_sharp = true;
+	vars->last_move_ms = get_time_ms();
 	return (0);
 }

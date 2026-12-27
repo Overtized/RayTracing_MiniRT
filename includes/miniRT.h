@@ -180,13 +180,16 @@ bool		write_err(char *err);
 // # ----------------------------------------------- #
 
 void		init_key_hook(t_vars *vars);
+int			key_to_idx(int keycode);
 int			key_release(int keycode, void *param);
+int			mouse_move(int x, int y, void *param);
+//int			mouse_release(int button, int x, int y, void *param);
+int			mouse_press(int button, int x, int y, void *param);
 void		init_fct(t_vars *vars);
 bool		create_image(t_data *img, t_vars *vars, t_scene *scene);
 int			close_window(void *param);
 bool		mainwindow(t_scene *scene);
 void		put_one_pixel(t_data *data, int x, int y, int color);
-
 // # ----------------------------------------------- #
 // # 					PARSING						 #
 // # ----------------------------------------------- #
@@ -305,5 +308,6 @@ int			step_in(void *param);
 int			step_out(void *param);
 int			reset_cam(void *param);
 int			toggle_stripes(void *param);
+long		get_time_ms(void);
 
 #endif

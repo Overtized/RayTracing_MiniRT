@@ -30,19 +30,50 @@
 // 	vars->tab_fct[C] = (void *) reset_cam;// reset
 // }
 
+
 int	key_release(int keycode, void *param)
 {
 	t_vars	*vars;
+	int		idx;
 
 	vars = (t_vars *)param;
-	if (keycode == W || keycode == S || keycode == A
-		|| keycode == D || keycode == Q || keycode == E
-		|| keycode == T || keycode == G || keycode == Y || keycode == H || keycode == R || keycode == F)
+	idx = key_to_idx(keycode);
+	if (idx != -1)
 	{
-		vars->step = 1;
-		vars->need_redraw = true;
+		vars->key_down[idx] = false;
+		vars->need_sharp = true;
+		vars->last_move_ms = get_time_ms();
 	}
 	return (0);
+}
+
+int	key_to_idx(int keycode)
+{
+	if (keycode == W)
+		return (0);
+	if (keycode == S)
+		return (1);
+	if (keycode == A)
+		return (2);
+	if (keycode == D)
+		return (3);
+	if (keycode == Q)
+		return (4);
+	if (keycode == E)
+		return (5);
+	if (keycode == T)
+		return (6);
+	if (keycode == G)
+		return (7);
+	if (keycode == Y)
+		return (8);
+	if (keycode == H)
+		return (9);
+	if (keycode == R)
+		return (10);
+	if (keycode == F)
+		return (11);
+	return (-1);
 }
 
 void	init_fct(t_vars *vars)
@@ -68,10 +99,17 @@ void	init_fct(t_vars *vars)
 int	key_hook(int keycode, void *param)
 {
 	t_vars	*vars;
+	int		idx;
 
 	vars = (t_vars *)param;
 	if (!vars->tab_fct[keycode])
 		return (0);
+	idx = key_to_idx(keycode);
+	if (idx != -1)
+	{
+		vars->key_down[idx] = true;
+		return (0);
+	}
 	vars->tab_fct[keycode](vars);
 	return (0);
 }
@@ -82,6 +120,9 @@ void	init_key_hook(t_vars *vars)
 	mlx_hook(vars->win, ESCAPE_CROSS, 0, (int (*)(void))(void *)close_window, vars);
 	mlx_hook(vars->win, 3, 1L << 1, (int (*)(void))(void *)key_release, vars);
 	mlx_hook(vars->win, 2, 1L << 0, (int (*)(void))(void *)key_hook, vars);
+	mlx_hook(vars->win, 4, 1L << 2, (int (*)(void))(void *)mouse_press, vars);
+	mlx_hook(vars->win, 6, 1L << 6, (int (*)(void))(void *)mouse_move, vars);
+	//mlx_hook(vars->win, 5, 1L << 3, (int (*)(void))(void *)mouse_release, vars);
 }
 
 // vars->tab_fct[I] = (void *)zoom_in;
